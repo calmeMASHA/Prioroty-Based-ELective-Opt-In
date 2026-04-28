@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}My Allocation Status{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-dark text-white">
+        <h4>{{ student.name }} - Allocation Status</h4>
+    </div>
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Course Code</th>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Submitted At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pref in preferences %}
+                <tr>
+                    <td>{{ pref.rank }}</td>
+                    <td>{{ pref.course.code }}</td>
+                    <td>{{ pref.course.title }}</td>
+                    <td>
+                        {% if pref.status == 'allocated' %}
+                            <span class="badge bg-success">Allocated ✅</span>
+                        {% elif pref.status == 'pending' %}
+                            <span class="badge bg-warning text-dark">Pending ⏳</span>
+                        {% elif pref.status == 'waitlisted' %}
+                            <span class="badge bg-info text-dark">Waitlisted 🔄</span>
+                        {% else %}
+                            <span class="badge bg-danger">Rejected ❌</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ pref.timestamp|date:"Y-m-d H:i:s" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center">No preferences submitted yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

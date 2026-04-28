@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Course Catalog{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h2>Department Course Catalog</h2>
+    </div>
+    <div class="col-md-4 text-end">
+        <form method="GET" class="d-flex">
+            <select name="category" class="form-select me-2" onchange="this.form.submit()">
+                <option value="">All Categories</option>
+                <option value="professional" {% if request.GET.category == 'professional' %}selected{% endif %}>Professional Elective</option>
+                <option value="open" {% if request.GET.category == 'open' %}selected{% endif %}>Open Elective</option>
+                <option value="ability" {% if request.GET.category == 'ability' %}selected{% endif %}>Ability Enhancement</option>
+            </select>
+        </form>
+    </div>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for course in courses %}
+    <div class="col">
+        <div class="card h-100 shadow-sm border-{{ course.is_open_elective|yesno:'success,primary' }}">
+            <div class="card-header bg-{{ course.is_open_elective|yesno:'success,primary' }} text-white">
+                <strong>{{ course.code }}</strong> - {{ course.get_category_display }}
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">{{ course.title }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Offered by: {{ course.department.name }}</h6>
+                <p class="card-text"><strong>Job Perspectives:</strong> {{ course.job_perspective|truncatewords:20 }}</p>
+                <p class="card-text"><strong>Salient Features:</strong> {{ course.salient_features|truncatewords:20 }}</p>
+                <p class="card-text"><strong>Prerequisites:</strong> {{ course.prerequisites }}</p>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+                <span class="badge bg-info text-dark">
+                    Available Seats: <span class="seat-counter" data-course-id="{{ course.id }}">{{ course.available_seats }}</span>
+                </span>
+                {% if course.is_open_elective %}
+                    <span class="badge bg-success">College-Wide Open</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info">No courses found for the given criteria.</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/ajax_seats.js"></script>
+{% endblock %}

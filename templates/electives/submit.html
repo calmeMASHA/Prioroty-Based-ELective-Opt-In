@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Submit Preference{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4>Submit Your First-Cum-First-Serve Preferences</h4>
+            </div>
+            <div class="card-body">
+                <p>Welcome, <strong>{{ student.name }} ({{ student.usn }})</strong></p>
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Select Course</label>
+                        {{ form.course }}
+                        {% if form.course.errors %}
+                            <div class="text-danger small mt-1">{{ form.course.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label" title="1 is highest preference">Rank</label>
+                        {{ form.rank }}
+                        {% if form.rank.errors %}
+                            <div class="text-danger small mt-1">{{ form.rank.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    {{ form.non_field_errors }}
+
+                    <button type="submit" class="btn btn-success w-100">Submit Preference 🚀</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-dark">
+                <h4>Live Available Seats</h4>
+            </div>
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush">
+                    {% for c in courses %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ c.code }} - {{ c.title }}
+                            <span class="badge bg-secondary rounded-pill seat-counter" data-course-id="{{ c.id }}">Loading...</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/ajax_seats.js"></script>
+{% endblock %}

@@ -1,1 +1,2 @@
-# Prioroty-Based-ELective-Opt-In
+# Priority-Based Elective Opt-In System
+
